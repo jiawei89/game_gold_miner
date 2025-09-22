@@ -1,0 +1,459 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 20%, #F4A460 20%, #CD853F 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 游戏头部信息栏 */
+.game-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 10px;
+    z-index: 100;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.label {
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* 游戏主体区域 */
+.game-area {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 20%, #F4A460 20%, #8B4513 100%);
+}
+
+/* 挖矿者 */
+.miner {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+}
+
+.miner-body {
+    width: 60px;
+    height: 80px;
+    background: #8B4513;
+    border-radius: 10px;
+    position: relative;
+    border: 3px solid #654321;
+}
+
+.miner-body::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    width: 30px;
+    height: 30px;
+    background: #FFE4B5;
+    border-radius: 50%;
+    border: 2px solid #DEB887;
+}
+
+.miner-body::after {
+    content: '';
+    position: absolute;
+    top: 45px;
+    left: 20px;
+    width: 20px;
+    height: 25px;
+    background: #4169E1;
+    border-radius: 5px;
+}
+
+.miner-hook {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: top center;
+}
+
+.hook-line {
+    width: 2px;
+    height: 100px;
+    background: #8B4513;
+    margin: 0 auto;
+    transition: height 0.1s ease;
+}
+
+.hook-claw {
+    width: 20px;
+    height: 15px;
+    background: #C0C0C0;
+    border: 2px solid #808080;
+    border-radius: 0 0 10px 10px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.hook-claw::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid #808080;
+}
+
+.hook-claw::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid #808080;
+}
+
+/* 地下区域 */
+.underground {
+    position: absolute;
+    top: 120px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, #8B4513 0%, #654321 100%);
+}
+
+/* 金子样式 */
+.gold {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+    border-radius: 50%;
+    border: 2px solid #FF8C00;
+    cursor: pointer;
+    animation: sparkle 2s infinite;
+}
+
+.gold.large {
+    width: 50px;
+    height: 50px;
+}
+
+.gold.small {
+    width: 20px;
+    height: 20px;
+}
+
+/* 石头样式 */
+.stone {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #696969 0%, #2F2F2F 100%);
+    border-radius: 30% 70% 70% 30%;
+    border: 2px solid #1C1C1C;
+    cursor: pointer;
+}
+
+.stone.large {
+    width: 60px;
+    height: 60px;
+}
+
+/* 钻石样式 */
+.diamond {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle, #E0E0E0 0%, #87CEEB 100%);
+    transform: rotate(45deg);
+    border: 2px solid #4169E1;
+    cursor: pointer;
+    animation: shine 1.5s infinite;
+}
+
+/* 炸药样式 */
+.bomb {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #8B0000;
+    border-radius: 50%;
+    border: 2px solid #654321;
+    cursor: pointer;
+}
+
+.bomb::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 8px;
+    background: #654321;
+}
+
+/* 动画效果 */
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+@keyframes shine {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; box-shadow: 0 0 10px #87CEEB; }
+}
+
+/* 商店遮罩层 */
+.shop-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1500;
+}
+
+/* 商店样式 */
+.shop {
+    background: #2F2F2F;
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #FFD700;
+    min-width: 300px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+.shop h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #FFD700;
+}
+
+.shop-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.shop-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #404040;
+    border-radius: 8px;
+    border: 1px solid #666;
+}
+
+.shop-item button {
+    background: #FFD700;
+    color: #2F2F2F;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.shop-item button:hover {
+    background: #FFA500;
+}
+
+.shop button:last-child {
+    width: 100%;
+    background: #8B0000;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* 游戏覆盖层 */
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay-content {
+    background: #2F2F2F;
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 3px solid #FFD700;
+}
+
+.overlay-content h1 {
+    color: #FFD700;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.overlay-content p {
+    margin-bottom: 30px;
+    font-size: 1.2em;
+}
+
+.overlay-content button {
+    background: #FFD700;
+    color: #2F2F2F;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+.overlay-content button:hover {
+    background: #FFA500;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .score-board {
+        font-size: 14px;
+    }
+
+    .score-item {
+        font-size: 12px;
+    }
+
+    .miner-body {
+        width: 50px;
+        height: 70px;
+    }
+
+    .overlay-content h1 {
+        font-size: 2em;
+    }
+
+    .shop {
+        min-width: 250px;
+        padding: 20px;
+    }
+}
+
+/* 钩子下降状态 - 保持发射角度 */
+.hook-extending {
+    transition: none;
+}
+
+.hook-extending .hook-line {
+    transition: height 0.05s linear;
+}
+
+/* 钩子抓取物品状态 */
+.hook-retracting .hook-line {
+    transition: height 0.1s ease-in;
+}
+
+/* 抓取到的物品样式 */
+.caught-item {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 粒子效果 */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #FFD700;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particle 1s ease-out forwards;
+}
+
+@keyframes particle {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) translateY(-50px);
+    }
+}
+
+/* 得分弹出动画 */
+@keyframes scorePopup {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-20px) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-40px) scale(0.8);
+    }
+}
